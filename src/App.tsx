@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { Toast } from './components/Toast';
 import { TrayDrawer } from './components/TrayDrawer';
 import { OUTLETS } from './data/dripstickData';
 import { CateringPage } from './pages/CateringPage';
@@ -51,6 +52,9 @@ export default function App() {
   const [route, setRoute] = useState<PageRoute>(() => parseRouteFromHash());
   const [trayOpen, setTrayOpen] = useState(false);
   const [orderMode, setOrderMode] = useState<OrderMode>('pickup');
+  const [preselectedDipId, setPreselectedDipId] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const [tray, setTray] = useState<TrayItem[]>(() => readJson<TrayItem[]>(STORAGE_KEYS.tray, []));
   const [selectedOutletId, setSelectedOutletId] = useState<string>(() =>
@@ -65,6 +69,24 @@ export default function App() {
 
   const selectedOutlet: Outlet =
     OUTLETS.find((o) => o.id === selectedOutletId) || OUTLETS[0];
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+    }, 3000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -96,6 +118,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleBuildWithDip = (dipId: string) => {
+    setPreselectedDipId(dipId);
+    navigate('menu');
+  };
+
   const addSignatureToTray = (item: MenuItem, openDrawerAfter = false) => {
     setTray((prev) => {
       const existing = prev.find((t) => t.id === item.id);
@@ -118,6 +145,8 @@ export default function App() {
     });
     if (openDrawerAfter) {
       setTrayOpen(true);
+    } else {
+      showToast(`${item.name} added to your tray`);
     }
   };
 
@@ -148,6 +177,7 @@ export default function App() {
         },
       ];
     });
+    showToast(`${payload.name} added to your tray`);
   };
 
   const updateTrayQty = (id: string, delta: number) => {
@@ -249,15 +279,17 @@ export default function App() {
         onOpenTray={() => setTrayOpen(true)}
       />
 
-      <main className="flex-1">
+      <main key={route} className="flex-1 page-settle">
         {route === 'home' && (
           <HomePage
             onNavigate={navigate}
             onOrderSignature={(item) => addSignatureToTray(item, true)}
+            onBuildWithDip={handleBuildWithDip}
           />
         )}
         {route === 'menu' && (
           <MenuPage
+            initialDipId={preselectedDipId}
             onAddCustom={addCustomToTray}
             onAddSignature={(item) => addSignatureToTray(item, false)}
             onNavigate={navigate}
@@ -283,11 +315,21 @@ export default function App() {
             onSetOrderMode={setOrderMode}
             onNavigate={navigate}
             onOpenTray={() => setTrayOpen(true)}
+            onAddSignature={(item) => addSignatureToTray(item, false)}
           />
         )}
       </main>
 
       <Footer onNavigate={navigate} />
+
+      <Toast
+        message={toastMessage}
+        onViewTray={() => {
+          setToastMessage(null);
+          setTrayOpen(true);
+        }}
+        onDismiss={() => setToastMessage(null)}
+      />
 
       <TrayDrawer
         open={trayOpen}

@@ -84,15 +84,104 @@
   }
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pourCascade {
+  0% {
+    transform: scaleY(0.05);
+    opacity: 0.7;
+  }
+  55% {
+    transform: scaleY(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pourStream {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  18% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes settleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .drip-animate {
   transform-box: fill-box;
   transform-origin: top center;
   animation: dripGold 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.pour-cascade {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: pourCascade 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pour-stream {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: pourStream 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-settle {
+  animation: settleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cocoa-grain {
+  background-image: radial-gradient(rgba(229, 180, 123, 0.055) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .drip-animate {
-    animation: none;
+  .drip-animate,
+  .marquee-track,
+  .pour-cascade,
+  .pour-stream,
+  .page-settle {
+    animation: none !important;
   }
   *, *::before, *::after {
     scroll-behavior: auto !important;

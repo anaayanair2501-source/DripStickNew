@@ -10,6 +10,7 @@ interface CateringPageProps {
 }
 
 export function CateringPage({ enquiries, onSubmitEnquiry }: CateringPageProps) {
+  const [guestCount, setGuestCount] = useState(350);
   const [selectedPkgId, setSelectedPkgId] = useState(CATERING_PACKAGES[1].id);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -20,11 +21,34 @@ export function CateringPage({ enquiries, onSubmitEnquiry }: CateringPageProps) 
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState<CateringEnquiry | null>(null);
 
+  const recommendedPkg =
+    guestCount <= 220
+      ? CATERING_PACKAGES[0]
+      : guestCount <= 550
+        ? CATERING_PACKAGES[1]
+        : CATERING_PACKAGES[2];
+
+  const estHours = guestCount <= 220 ? 3 : guestCount <= 550 ? 4 : 6;
+  const estArtists = guestCount <= 220 ? 2 : guestCount <= 550 ? 3 : 5;
+  const estBudgetLow = Math.round((guestCount * 175) / 1000) * 1000;
+  const estBudgetHigh = Math.round((guestCount * 225) / 1000) * 1000;
+
+  const handleUseEstimate = () => {
+    setSelectedPkgId(recommendedPkg.id);
+    setEventType(recommendedPkg.eventType);
+    setLocationAndGuests(`Mumbai · ~${guestCount} guests`);
+    const formEl = document.getElementById('catering-form-section');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
   const handleSelectPackage = (pkgId: string) => {
     const pkg = CATERING_PACKAGES.find((p) => p.id === pkgId);
     if (!pkg) return;
     setSelectedPkgId(pkg.id);
     setEventType(pkg.eventType);
+    setGuestCount(pkg.id === 'campus-private' ? 150 : pkg.id === 'corporate-weddings' ? 350 : 800);
     if (!locationAndGuests) {
       setLocationAndGuests(`Mumbai · ${pkg.guestHint}`);
     }
@@ -41,7 +65,7 @@ export function CateringPage({ enquiries, onSubmitEnquiry }: CateringPageProps) 
       return;
     }
     setError('');
-    const pkg = CATERING_PACKAGES.find((p) => p.id === selectedPkgId) || CATERING_PACKAGES[1];
+    const pkg = CATERING_PACKAGES.find((p) => p.id === selectedPkgId) || recommendedPkg;
     const saved = onSubmitEnquiry({
       name: name.trim(),
       company: company.trim() || 'Private Event',
@@ -75,7 +99,7 @@ export function CateringPage({ enquiries, onSubmitEnquiry }: CateringPageProps) 
           </p>
         </div>
 
-        {/* Live event collage visual using guaranteed local photography */}
+        {/* Live event collage visual */}
         <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low relative">
           <div className="grid grid-cols-12 h-72 sm:h-80">
             <div className="col-span-7 overflow-hidden">
@@ -104,6 +128,70 @@ export function CateringPage({ enquiries, onSubmitEnquiry }: CateringPageProps) 
         </div>
       </section>
 
+      {/* Interactive Live Event Bar Estimator */}
+      <section className="p-6 sm:p-8 rounded-3xl bg-dark-surface-container border border-dark-outline-variant cocoa-grain flex flex-col gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-dark-primary">
+              Live Bar Estimator
+            </p>
+            <h2 className="font-headline text-[30px] sm:text-[36px] font-bold text-dark-on-surface mt-1">
+              Size Your Dessert Station
+            </h2>
+          </div>
+          <p className="font-mono text-[28px] sm:text-[32px] text-dark-primary font-medium tabular-nums">
+            {guestCount} <span className="text-[14px] font-body text-dark-on-surface-variant">guests</span>
+          </p>
+        </div>
+
+        <input
+          type="range"
+          min={80}
+          max={1200}
+          step={10}
+          value={guestCount}
+          onChange={(e) => setGuestCount(Number(e.target.value))}
+          aria-label="Estimated guest count"
+          className="w-full accent-[#E5B47B] cursor-pointer"
+        />
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 pt-4 border-t border-dark-outline-variant">
+          <div>
+            <p className="font-label text-[11px] uppercase tracking-[0.12em] text-dark-on-surface-variant">
+              Recommended Tier
+            </p>
+            <p className="font-headline text-[24px] font-semibold text-dark-on-surface mt-0.5">
+              {recommendedPkg.title}
+            </p>
+          </div>
+          <div>
+            <p className="font-label text-[11px] uppercase tracking-[0.12em] text-dark-on-surface-variant">
+              Service Window
+            </p>
+            <p className="font-mono text-[20px] text-dark-on-surface mt-1 tabular-nums">
+              {estHours} hrs · {estArtists} staff
+            </p>
+          </div>
+          <div>
+            <p className="font-label text-[11px] uppercase tracking-[0.12em] text-dark-on-surface-variant">
+              Indicative Estimate
+            </p>
+            <p className="font-mono text-[18px] text-dark-primary mt-1 tabular-nums">
+              ₹{(estBudgetLow / 1000).toFixed(0)}k – ₹{(estBudgetHigh / 1000).toFixed(0)}k
+            </p>
+          </div>
+          <div className="flex items-center lg:justify-end">
+            <button
+              type="button"
+              onClick={handleUseEstimate}
+              className="w-full lg:w-auto px-6 py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-[13px] font-semibold cursor-pointer hover:opacity-90 transition-opacity whitespace-nowrap"
+            >
+              Use Estimate
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Catering Packages */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {CATERING_PACKAGES.map((pkg) => {
@@ -114,7 +202,7 @@ export function CateringPage({ enquiries, onSubmitEnquiry }: CateringPageProps) 
               type="button"
               onClick={() => handleSelectPackage(pkg.id)}
               className={`p-6 rounded-2xl text-left flex flex-col gap-2 cursor-pointer transition-all duration-150 ${
-                isSelected || pkg.highlighted && selectedPkgId === pkg.id
+                isSelected
                   ? 'bg-dark-surface-container border-2 border-dark-primary'
                   : 'bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-outline'
               }`}

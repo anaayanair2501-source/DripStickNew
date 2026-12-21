@@ -27,10 +27,14 @@ export interface ToppingOption {
   priceDelta: number;
 }
 
+export type FlavorCategory = 'all' | 'dark' | 'nutty' | 'caramel';
+
 export interface MenuItem {
   id: string;
   name: string;
   tag: string;
+  category: Exclude<FlavorCategory, 'all'>;
+  tastingNotes: string;
   description: string;
   waffle: string;
   dip: string;
@@ -50,6 +54,8 @@ export interface Outlet {
   status: string;
   waitMinutes: number;
   phone: string;
+  vibe: string;
+  pairingId: string;
   mapX: number; // percentage 10-90 for schematic network map
   mapY: number; // percentage 15-85
 }

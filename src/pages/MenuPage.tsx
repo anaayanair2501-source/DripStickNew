@@ -1,16 +1,19 @@
-import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, Dices } from 'lucide-react';
 import {
   BASE_DRIPSTICK_PRICE,
+  CHEF_PRESETS,
   DIP_OPTIONS,
   SIGNATURE_MENU,
   TOPPING_OPTIONS,
   WAFFLE_OPTIONS,
 } from '../data/dripstickData';
-import type { MenuItem, PageRoute } from '../types';
+import type { FlavorCategory, MenuItem, PageRoute } from '../types';
+import { DripStickVisualizer } from '../components/DripStickVisualizer';
 import { SafeImage } from '../components/SafeImage';
 
 interface MenuPageProps {
+  initialDipId?: string | null;
   onAddCustom: (payload: {
     name: string;
     subtitle: string;
@@ -22,20 +25,69 @@ interface MenuPageProps {
   onOpenTray: () => void;
 }
 
+const FLAVOR_FILTERS: { id: FlavorCategory; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'dark', label: 'Dark & Rich' },
+  { id: 'nutty', label: 'Nutty' },
+  { id: 'caramel', label: 'Caramel & Ivory' },
+];
+
+const RICHNESS_MAP: Record<string, number> = {
+  'classic-golden': 22,
+  'double-cocoa': 42,
+  'red-velvet': 34,
+  'dark-chocolate': 52,
+  nutella: 44,
+  bueno: 38,
+  'milk-chocolate': 32,
+  'white-chocolate': 26,
+  maple: 24,
+};
+
+const SWEETNESS_MAP: Record<string, number> = {
+  'classic-golden': 20,
+  'double-cocoa': 12,
+  'red-velvet': 24,
+  'dark-chocolate': 18,
+  nutella: 42,
+  bueno: 46,
+  'milk-chocolate': 38,
+  'white-chocolate': 50,
+  maple: 48,
+};
+
 export function MenuPage({
+  initialDipId,
   onAddCustom,
   onAddSignature,
   onNavigate,
   onOpenTray,
 }: MenuPageProps) {
   const [selectedWaffleId, setSelectedWaffleId] = useState(WAFFLE_OPTIONS[0].id);
-  const [selectedDipId, setSelectedDipId] = useState(DIP_OPTIONS[0].id);
+  const [selectedDipId, setSelectedDipId] = useState(
+    initialDipId && DIP_OPTIONS.some((d) => d.id === initialDipId)
+      ? initialDipId
+      : DIP_OPTIONS[0].id,
+  );
   const [selectedToppingIds, setSelectedToppingIds] = useState<string[]>([
     'oreo',
     'choc-chips',
   ]);
+  const [previewMode, setPreviewMode] = useState<'live' | 'photo'>('live');
+  const [pourSeed, setPourSeed] = useState(0);
+  const [presetIndex, setPresetIndex] = useState(0);
+  const [presetNote, setPresetNote] = useState<string | null>(null);
   const [addedBanner, setAddedBanner] = useState(false);
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
+  const [flavorFilter, setFlavorFilter] = useState<FlavorCategory>('all');
+
+  useEffect(() => {
+    if (initialDipId && DIP_OPTIONS.some((d) => d.id === initialDipId)) {
+      setSelectedDipId(initialDipId);
+      setPourSeed((s) => s + 1);
+      setPreviewMode('live');
+    }
+  }, [initialDipId]);
 
   const activeWaffle =
     WAFFLE_OPTIONS.find((w) => w.id === selectedWaffleId) || WAFFLE_OPTIONS[0];
@@ -48,8 +100,27 @@ export function MenuPage({
     activeDip.priceDelta +
     activeToppings.reduce((sum, t) => sum + t.priceDelta, 0);
 
+  // Compute balanced flavor profile scores (0-100)
+  const richnessScore = Math.min(
+    100,
+    (RICHNESS_MAP[activeWaffle.id] || 25) +
+      (RICHNESS_MAP[activeDip.id] || 30) +
+      activeToppings.length * 4,
+  );
+  const sweetnessScore = Math.min(
+    100,
+    (SWEETNESS_MAP[activeWaffle.id] || 18) +
+      (SWEETNESS_MAP[activeDip.id] || 30) +
+      activeToppings.length * 7,
+  );
+  const crunchScore = Math.min(
+    100,
+    (activeWaffle.id === 'classic-golden' ? 42 : 34) + activeToppings.length * 20,
+  );
+
   const toggleTopping = (id: string) => {
     setAddedBanner(false);
+    setPresetNote(null);
     setSelectedToppingIds((prev) => {
       if (prev.includes(id)) {
         return prev.filter((t) => t !== id);
@@ -59,6 +130,18 @@ export function MenuPage({
       }
       return [...prev, id];
     });
+  };
+
+  const handleSurpriseMe = () => {
+    const preset = CHEF_PRESETS[presetIndex % CHEF_PRESETS.length];
+    setPresetIndex((i) => i + 1);
+    setSelectedWaffleId(preset.waffleId);
+    setSelectedDipId(preset.dipId);
+    setSelectedToppingIds([...preset.toppingIds]);
+    setPresetNote(`${preset.label} — ${preset.note}`);
+    setAddedBanner(false);
+    setPreviewMode('live');
+    setPourSeed((s) => s + 1);
   };
 
   const handleMakeCustom = () => {
@@ -82,21 +165,37 @@ export function MenuPage({
     }, 1600);
   };
 
+  const filteredMenu =
+    flavorFilter === 'all'
+      ? SIGNATURE_MENU
+      : SIGNATURE_MENU.filter((item) => item.category === flavorFilter);
+
   const previewIsBueno = activeDip.id === 'bueno';
 
   return (
     <div className="max-w-7xl mx-auto w-full px-6 py-12 flex flex-col gap-12">
       {/* Page Title */}
-      <div className="border-b border-dark-outline-variant pb-6">
-        <p className="font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-dark-primary">
-          The Tasting Atelier
-        </p>
-        <h1 className="font-headline text-[42px] leading-[1.06] sm:text-[60px] font-bold tracking-[-0.02em] text-dark-on-surface mt-1">
-          Build Your DripStick
-        </h1>
-        <p className="font-body text-[16px] sm:text-[17px] leading-relaxed text-dark-on-surface-variant max-w-[60ch] mt-2">
-          Four steps to your custom vertical cone waffle on a stick. Warm Belgian dips and crisp toppings layered to order.
-        </p>
+      <div className="border-b border-dark-outline-variant pb-6 flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div>
+          <p className="font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-dark-primary">
+            The Tasting Atelier
+          </p>
+          <h1 className="font-headline text-[42px] leading-[1.06] sm:text-[60px] font-bold tracking-[-0.02em] text-dark-on-surface mt-1">
+            Build Your DripStick
+          </h1>
+          <p className="font-body text-[16px] sm:text-[17px] leading-relaxed text-dark-on-surface-variant max-w-[60ch] mt-2">
+            Four steps to your custom vertical cone waffle on a stick. Watch every batter, warm dip, and crunch topping layer live.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleSurpriseMe}
+          className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-dark-primary text-dark-primary font-label text-[13px] font-semibold cursor-pointer hover:bg-dark-primary hover:text-dark-on-primary transition-colors whitespace-nowrap"
+        >
+          <Dices className="w-4 h-4" />
+          Surprise Me
+        </button>
       </div>
 
       {/* 4-Step Interactive Configurator */}
@@ -117,6 +216,7 @@ export function MenuPage({
                     onClick={() => {
                       setSelectedWaffleId(waffle.id);
                       setAddedBanner(false);
+                      setPresetNote(null);
                     }}
                     className={`p-4 rounded-xl text-left cursor-pointer transition-all duration-150 ${
                       selected
@@ -157,7 +257,9 @@ export function MenuPage({
                     type="button"
                     onClick={() => {
                       setSelectedDipId(dip.id);
+                      setPourSeed((s) => s + 1);
                       setAddedBanner(false);
+                      setPresetNote(null);
                     }}
                     className={`p-4 rounded-xl text-left cursor-pointer transition-all duration-150 ${
                       selected
@@ -228,29 +330,60 @@ export function MenuPage({
           </div>
         </div>
 
-        {/* Step 4: Sticky Live Preview */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-28 p-6 sm:p-8 rounded-3xl bg-dark-surface-container border border-dark-primary flex flex-col gap-5">
+        {/* Step 4: Sticky Live Pour Studio */}
+        <aside className="lg:col-span-5 lg:sticky lg:top-28 p-6 sm:p-7 rounded-3xl bg-dark-surface-container border border-dark-primary flex flex-col gap-5">
           <div className="flex items-center justify-between gap-3">
-            <span className="font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-dark-primary">
-              Step 4 · Get your DripStick
-            </span>
+            <div className="flex items-center gap-1 p-1 rounded-full bg-dark-surface border border-dark-outline-variant">
+              <button
+                type="button"
+                onClick={() => setPreviewMode('live')}
+                className={`px-3 py-1 rounded-full font-label text-[11px] font-semibold uppercase tracking-wide cursor-pointer transition-colors ${
+                  previewMode === 'live'
+                    ? 'bg-dark-primary text-dark-on-primary'
+                    : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                }`}
+              >
+                Live Pour
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode('photo')}
+                className={`px-3 py-1 rounded-full font-label text-[11px] font-semibold uppercase tracking-wide cursor-pointer transition-colors ${
+                  previewMode === 'photo'
+                    ? 'bg-dark-primary text-dark-on-primary'
+                    : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                }`}
+              >
+                Studio Photo
+              </button>
+            </div>
             <span className="font-mono text-[18px] font-medium text-dark-on-surface tabular-nums">
               ₹{customPrice}
             </span>
           </div>
 
-          <div className="w-full aspect-[4/3] overflow-hidden rounded-2xl border border-dark-outline-variant bg-[#120A07]">
-            <SafeImage
-              src={activeDip.previewImage}
-              alt={`${activeWaffle.name} dipped in ${activeDip.name}`}
-              fallbackTitle={`${activeDip.name} DripStick`}
-              className={`w-full h-full object-cover ${
-                previewIsBueno
-                  ? '[mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] scale-[1.06]'
-                  : ''
-              }`}
+          {previewMode === 'live' ? (
+            <DripStickVisualizer
+              waffle={activeWaffle}
+              dip={activeDip}
+              toppings={activeToppings}
+              pourSeed={pourSeed}
+              onRedip={() => setPourSeed((s) => s + 1)}
             />
-          </div>
+          ) : (
+            <div className="w-full aspect-[4/3] overflow-hidden rounded-2xl border border-dark-outline-variant bg-[#120A07]">
+              <SafeImage
+                src={activeDip.previewImage}
+                alt={`${activeWaffle.name} dipped in ${activeDip.name}`}
+                fallbackTitle={`${activeDip.name} DripStick`}
+                className={`w-full h-full object-cover ${
+                  previewIsBueno
+                    ? '[mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] scale-[1.06]'
+                    : ''
+                }`}
+              />
+            </div>
+          )}
 
           <div>
             <p className="font-headline text-[26px] leading-tight font-semibold text-dark-on-surface">
@@ -264,6 +397,33 @@ export function MenuPage({
                 ? activeToppings.map((t) => t.name).join(', ')
                 : 'No toppings selected'}
             </p>
+            {presetNote && (
+              <p className="font-body text-[12px] italic text-dark-secondary mt-2">
+                Chef&apos;s pick: {presetNote}
+              </p>
+            )}
+          </div>
+
+          {/* Live Flavor Balance Strip */}
+          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-dark-outline-variant/80">
+            {[
+              { label: 'Richness', value: richnessScore },
+              { label: 'Crunch', value: crunchScore },
+              { label: 'Sweetness', value: sweetnessScore },
+            ].map((meter) => (
+              <div key={meter.label} className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-label text-dark-on-surface-variant">{meter.label}</span>
+                  <span className="font-mono text-dark-primary tabular-nums">{meter.value}</span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-dark-surface overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-dark-primary origin-left transition-transform duration-300 ease-out"
+                    style={{ transform: `scaleX(${meter.value / 100})` }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
 
           <button
@@ -302,25 +462,47 @@ export function MenuPage({
         </aside>
       </section>
 
-      {/* Full Signature Menu Grid */}
+      {/* Full Signature Menu Grid with Flavor Filter */}
       <section className="pt-8 border-t border-dark-outline-variant flex flex-col gap-8">
-        <div>
-          <p className="font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-dark-primary">
-            Curated Combinations
-          </p>
-          <h2 className="font-headline text-[34px] sm:text-[42px] font-bold text-dark-on-surface mt-1">
-            Signature Menu
-          </h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-dark-primary">
+              Curated Combinations
+            </p>
+            <h2 className="font-headline text-[34px] sm:text-[42px] font-bold text-dark-on-surface mt-1">
+              Signature Menu
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant self-start">
+            {FLAVOR_FILTERS.map((f) => {
+              const active = flavorFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFlavorFilter(f.id)}
+                  className={`px-4 py-1.5 rounded-full font-label text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-dark-primary text-dark-on-primary'
+                      : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SIGNATURE_MENU.map((item) => {
+          {filteredMenu.map((item) => {
             const isBueno = item.id === 'bueno-bliss';
             const justAdded = recentlyAddedId === item.id;
             return (
               <article
                 key={item.id}
-                className="bg-dark-surface-container-low rounded-2xl overflow-hidden border border-dark-outline-variant flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                className="bg-dark-surface-container-low rounded-2xl overflow-hidden border border-dark-outline-variant flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-dark-primary/70 group"
               >
                 <div>
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#120A07] border-b border-dark-outline-variant/60">
@@ -328,9 +510,9 @@ export function MenuPage({
                       src={item.image}
                       alt={item.name}
                       fallbackTitle={item.name}
-                      className={`w-full h-full object-cover ${
+                      className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
                         isBueno
-                          ? '[mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] scale-[1.06]'
+                          ? '[mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] scale-[1.06] group-hover:scale-[1.1]'
                           : ''
                       }`}
                     />
@@ -349,6 +531,9 @@ export function MenuPage({
                     </h3>
                     <p className="font-body text-[13px] leading-relaxed text-dark-on-surface-variant">
                       {item.description}
+                    </p>
+                    <p className="font-body text-[12px] italic text-dark-secondary pt-0.5">
+                      {item.tastingNotes}
                     </p>
                   </div>
                 </div>

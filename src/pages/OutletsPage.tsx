@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Bike, Check, Copy, MapPin, PartyPopper, Store } from 'lucide-react';
-import { CITY_META, OUTLETS } from '../data/dripstickData';
-import type { CityName, OrderMode, Outlet, PageRoute } from '../types';
+import { CITY_META, OUTLETS, SIGNATURE_MENU } from '../data/dripstickData';
+import type { CityName, MenuItem, OrderMode, Outlet, PageRoute } from '../types';
 
 interface OutletsPageProps {
   selectedOutlet: Outlet;
@@ -9,6 +9,7 @@ interface OutletsPageProps {
   onSetOrderMode: (mode: OrderMode) => void;
   onNavigate: (route: PageRoute) => void;
   onOpenTray: () => void;
+  onAddSignature: (item: MenuItem) => void;
 }
 
 const CITIES: CityName[] = ['Mumbai', 'Pune', 'Bengaluru'];
@@ -19,6 +20,7 @@ export function OutletsPage({
   onSetOrderMode,
   onNavigate,
   onOpenTray,
+  onAddSignature,
 }: OutletsPageProps) {
   const [activeCity, setActiveCity] = useState<CityName>(selectedOutlet.city);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -26,6 +28,9 @@ export function OutletsPage({
   const cityOutlets = OUTLETS.filter((o) => o.city === activeCity);
   const focusedOutlet =
     selectedOutlet.city === activeCity ? selectedOutlet : cityOutlets[0];
+
+  const housePairing =
+    SIGNATURE_MENU.find((item) => item.id === focusedOutlet.pairingId) || SIGNATURE_MENU[0];
 
   const handleCityChange = (city: CityName) => {
     setActiveCity(city);
@@ -168,11 +173,11 @@ export function OutletsPage({
                     <h3 className="font-title text-[16px] font-semibold text-dark-on-surface truncate">
                       {outlet.name}
                     </h3>
-                    <p className="font-body text-[13px] text-dark-on-surface-variant mt-0.5">
-                      {outlet.hours} · {outlet.status}
+                    <p className="font-body text-[13px] text-dark-on-surface-variant mt-0.5 truncate">
+                      {outlet.vibe}
                     </p>
                     <p className="font-mono text-[12px] text-dark-primary mt-1 tabular-nums">
-                      ~{outlet.waitMinutes} min prep
+                      {outlet.hours} · ~{outlet.waitMinutes} min prep
                     </p>
                   </div>
                   <button
@@ -194,7 +199,6 @@ export function OutletsPage({
           {/* Interactive Cocoa Noir Outlet Network Map */}
           <div className="lg:col-span-7 rounded-3xl bg-dark-surface-container-low border border-dark-outline-variant overflow-hidden flex flex-col">
             <div className="relative flex-1 min-h-[300px] bg-[#130C09] overflow-hidden">
-              {/* Schematic street grid SVG */}
               <svg
                 viewBox="0 0 600 340"
                 className="absolute inset-0 w-full h-full pointer-events-none"
@@ -213,7 +217,6 @@ export function OutletsPage({
                   </pattern>
                 </defs>
                 <rect width="600" height="340" fill="url(#cn-grid)" />
-                {/* Subtle arterial lines */}
                 <path
                   d="M0 210 Q180 150 310 190 T600 120"
                   fill="none"
@@ -237,7 +240,6 @@ export function OutletsPage({
                 />
               </svg>
 
-              {/* Top-left network title */}
               <div className="relative z-10 p-5 flex items-center justify-between gap-4 pointer-events-none">
                 <div>
                   <h3 className="font-headline text-[24px] font-semibold text-dark-on-surface">
@@ -249,7 +251,6 @@ export function OutletsPage({
                 </div>
               </div>
 
-              {/* Interactive Pin Markers */}
               {cityOutlets.map((outlet) => {
                 const isSelected = focusedOutlet.id === outlet.id;
                 return (
@@ -280,11 +281,11 @@ export function OutletsPage({
               })}
             </div>
 
-            {/* Selected Outlet Detail Strip */}
-            <div className="p-5 sm:p-6 bg-dark-surface-container border-t border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* Selected Outlet Detail Strip with House Pairing */}
+            <div className="p-5 sm:p-6 bg-dark-surface-container border-t border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="min-w-0">
                 <p className="font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-dark-primary">
-                  Selected Counter · {focusedOutlet.status}
+                  Selected Counter · {focusedOutlet.vibe}
                 </p>
                 <h4 className="font-headline text-[22px] text-dark-on-surface mt-0.5">
                   {focusedOutlet.name}
@@ -292,11 +293,19 @@ export function OutletsPage({
                 <p className="font-body text-[13px] text-dark-on-surface-variant mt-0.5">
                   {focusedOutlet.address}
                 </p>
-                <p className="font-mono text-[12px] text-dark-on-surface-variant mt-1 tabular-nums">
-                  {focusedOutlet.phone} · {focusedOutlet.hours}
+                <p className="font-mono text-[12px] text-dark-on-surface-variant mt-1.5 tabular-nums">
+                  House pairing:{' '}
+                  <span className="text-dark-primary font-medium">{housePairing.name}</span> · ₹{housePairing.price}
                 </p>
               </div>
               <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onAddSignature(housePairing)}
+                  className="px-4 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-[12px] font-semibold cursor-pointer hover:opacity-90 transition-opacity whitespace-nowrap"
+                >
+                  Add {housePairing.name.split(' ').slice(0, 2).join(' ')}
+                </button>
                 <button
                   type="button"
                   onClick={() => handleCopyAddress(focusedOutlet)}
@@ -313,16 +322,6 @@ export function OutletsPage({
                       Copy Address
                     </>
                   )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSetOrderMode('pickup');
-                    onNavigate('menu');
-                  }}
-                  className="px-4 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-[12px] font-semibold cursor-pointer hover:opacity-90 transition-opacity whitespace-nowrap"
-                >
-                  Start Order
                 </button>
               </div>
             </div>
