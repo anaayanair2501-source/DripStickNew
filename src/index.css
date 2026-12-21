@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Cocoa Noir Colors */
+  --color-gold-accent: #E5B47B;
+  --color-champagne-text: #F6E7D7;
+  --color-light-primary: #35160B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #4E2A1E;
+  --color-light-on-primary-container: #F2BAA8;
+  --color-light-secondary: #7E5532;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FDC79B;
+  --color-light-on-secondary-container: #492909;
+  --color-light-background: #FFF8F3;
+  --color-light-on-background: #1F1B15;
+  --color-light-surface: #FFF8F3;
+  --color-light-surface-container-low: #FBF2E8;
+  --color-light-surface-container: #F5ECE2;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-on-surface: #1F1B15;
+  --color-light-on-surface-variant: #514440;
+  --color-light-outline: #83746F;
+  --color-light-outline-variant: #D5C2BD;
+
+  --color-dark-primary: #E5B47B;
+  --color-dark-on-primary: #1B110D;
+  --color-dark-primary-container: #291A14;
+  --color-dark-on-primary-container: #F6E7D7;
+  --color-dark-secondary: #D4A178;
+  --color-dark-on-secondary: #1B110D;
+  --color-dark-secondary-container: #3D271E;
+  --color-dark-on-secondary-container: #F6E7D7;
+  --color-dark-background: #0F0907;
+  --color-dark-on-background: #F6E7D7;
+  --color-dark-surface: #0F0907;
+  --color-dark-surface-container-low: #1B110D;
+  --color-dark-surface-container: #291A14;
+  --color-dark-surface-container-high: #342119;
+  --color-dark-surface-container-lowest: #0A0605;
+  --color-dark-on-surface: #F6E7D7;
+  --color-dark-on-surface-variant: #C9B4A6;
+  --color-dark-outline: #8A7164;
+  --color-dark-outline-variant: #3D271E;
+
+  /* Font Families */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-display-lg: 4.25rem;
+  --text-display-lg--line-height: 4.5rem;
+  --text-display-lg--letter-spacing: -0.02em;
+
+  --text-display-md: 3rem;
+  --text-display-md--line-height: 3.375rem;
+  --text-display-md--letter-spacing: -0.015em;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.125rem;
+
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.75rem;
+
+  /* Motion */
+  --ease-drip-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dripGold {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(8px) scaleY(1.1);
+  }
+}
+
+.drip-animate {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: dripGold 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drip-animate {
+    animation: none;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0605;
+}
+::-webkit-scrollbar-thumb {
+  background: #3D271E;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8A7164;
+}

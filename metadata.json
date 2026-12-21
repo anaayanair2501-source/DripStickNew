@@ -1,0 +1,6 @@
+{
+  "name": "DripStick — Cocoa Noir",
+  "description": "Cone-shaped Belgian waffles on a stick. Explore signature creations, build your custom DripStick, book live event catering, explore franchise opportunities, and locate outlets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

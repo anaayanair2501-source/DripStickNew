@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DripStick — Home (Cocoa Noir)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71a044ee9b2bf449===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#E5B47B',
+        'champagne-text': '#F6E7D7',
+        'light-primary': '#35160B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4E2A1E',
+        'light-on-primary-container': '#F2BAA8',
+        'light-secondary': '#7E5532',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC79B',
+        'light-on-secondary-container': '#492909',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#1F1B15',
+        'light-surface': '#FFF8F3',
+        'light-surface-container-low': '#FBF2E8',
+        'light-surface-container': '#F5ECE2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-on-surface': '#1F1B15',
+        'light-on-surface-variant': '#514440',
+        'light-outline': '#83746F',
+        'light-outline-variant': '#D5C2BD',
+        'dark-primary': '#E5B47B',
+        'dark-on-primary': '#1B110D',
+        'dark-primary-container': '#291A14',
+        'dark-on-primary-container': '#F6E7D7',
+        'dark-secondary': '#D4A178',
+        'dark-on-secondary': '#1B110D',
+        'dark-secondary-container': '#3D271E',
+        'dark-on-secondary-container': '#F6E7D7',
+        'dark-background': '#0F0907',
+        'dark-on-background': '#F6E7D7',
+        'dark-surface': '#0F0907',
+        'dark-surface-container-low': '#1B110D',
+        'dark-surface-container': '#291A14',
+        'dark-surface-container-high': '#342119',
+        'dark-surface-container-lowest': '#0A0605',
+        'dark-on-surface': '#F6E7D7',
+        'dark-on-surface-variant': '#C9B4A6',
+        'dark-outline': '#8A7164',
+        'dark-outline-variant': '#3D271E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['68px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drip-glide': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drip-glide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drip-glide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes dripGold {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(8px) scaleY(1.1); }
+    }
+    .drip-animate { transform-box: fill-box; transform-origin: top center; animation: dripGold 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .drip-animate { animation: none; } }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Cocoa Noir Header -->
+    <header class="sticky top-0 z-40 w-full bg-dark-surface border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../cocoa-noir-home/CocoaNoirHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">icecream</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-primary tracking-widest uppercase">DRIPSTICK</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../cocoa-noir-home/CocoaNoirHome.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Home</a>
+          <a href="../cocoa-noir-menu/CocoaNoirMenu.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Menu</a>
+          <a href="../cocoa-noir-catering/CocoaNoirCatering.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Catering</a>
+          <a href="../cocoa-noir-opportunity/CocoaNoirOpportunity.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Opportunity</a>
+          <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Outlets</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Order Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Asymmetric Midnight Hero -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-dark-outline-variant">
+        <div class="lg:col-span-6 p-gutter-xl lg:p-section-sm flex flex-col justify-between bg-dark-surface-container-low relative overflow-hidden">
+          <svg viewBox="0 0 600 48" fill="none" class="absolute top-0 left-0 w-full h-10 pointer-events-none" aria-hidden="true">
+            <path d="M0 0H600V12C540 12 520 38 480 38C440 38 420 14 360 14C300 14 280 44 230 44C180 44 160 16 100 16C50 16 30 32 0 24V0Z" fill="#291A14" class="drip-animate"></path>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary pt-gutter-md">Nocturne Edition · Single-Origin Couverture</span>
+          <div class="my-gutter-xl">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+              Stick. <em class="text-dark-primary italic">Dip.</em> Love.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose mt-gutter-md text-pretty">
+              Cone-shaped waffles. Loaded with chocolate. Made to be loved. Crafted fresh to order in warm Belgian couverture and gilded street-style crunch.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../cocoa-noir-menu/CocoaNoirMenu.html" class="px-gutter-xl py-3.5 rounded-full bg-dark-primary text-dark-on-primary font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg">BUILD YOUR DRIPSTICK</span>
+            </a>
+            <a href="#showstoppers" class="px-gutter-xl py-3.5 rounded-full border border-dark-outline-variant text-dark-on-surface font-label hover:border-dark-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">SHOW STOPPERS</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 bg-dark-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5SbWsC3qbwWUN8wIywtQcnGVJiNMA8kuGqxaT3vGI8UOab_ZSZWhnpJ5TsTpA0rWL-xZs1m586j5na29YhCafNx3EGejju9HMl80dKgMUsMkDZRydch711tajXn2TJlOKvUtTI6e5juMSD99Ra73OtS8KTKPJWP83OLBOQvrqUulr0Y6ImcaUaadDP8bEKeUlqenYrqdlbbwNecmEWWkU85Ecy9NTl97I8kUA6zmtlqxkJ3kO2Li1bvk" alt="Cone-shaped waffle on a stick with dark chocolate dripping" class="w-full h-[520px] object-cover" data-stitch-original-src="9498898c3f3e8ba1===../../images/hero_waffle_drip.jpg">
+        </div>
+      </section>
+
+      <!-- Our Story -->
+      <section class="py-section-lg px-gutter-lg max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 grid grid-cols-12 gap-gutter-md items-center">
+          <div class="col-span-7 rounded-lg overflow-hidden border border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHmBsTKunfr4e9guqEUy0MhufYelQVBHV0vzHPfshJSJxrsY98V-PteNOMqf-JVzbblY01g5y8bNCO4xppW2TW2eA3w5smFkISmdqVGBWkhe2vN1CDi_2dgf34G-I7o5XMeJuuita3SNIB1jvTwNAKSfy8VSFwQG_AMWnPaaLdRwPeeEjjd9m_VznJBwSNem4KJSVF9tOqt5f4mSEJKytuXR6kCN_kijhcgWviWvwyxLSwihS-WvdlZ0kIE58uVtKN" alt="Pouring warm Belgian chocolate over waffles" class="w-full h-80 object-cover" data-stitch-original-src="623a788c15675e2c===../../images/story_pouring_chocolate.jpg">
+          </div>
+          <div class="col-span-5 rounded-lg overflow-hidden border border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWFLM3cnQZ23JWFizNxauqQq0mw7hzeRiIhw4oAVrkuKyVnGTlRxujBzuZfK8A2T2VP1Pv73NrKpJk3GmN9KjWQbY2xwkZsHEd0wKNo2A6PG096EVkzw5fu5xcOxJZiju7FHRCqvXuQZRbZyOzH81Q51T0LgwK63AQ0mkpkhRYbu7VOLx49gvoPiKiznghR3xr8-icqWQVCmFivcf7H3nrl2Rx_I6ncBKDlb_0faED_00X15cNyQxv9Id14-zmxU8" alt="Customers enjoying DripStick waffles" class="w-full h-64 object-cover" data-stitch-original-src="196e046d0d1e96f5===../../images/story_friends_enjoying.jpg">
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Our Story</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
+            It started with one simple idea: make waffles more fun.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            By shaping crisp, golden batter into a vertical cone on a stick, DripStick turns an indulgent chocolate ritual into effortless street culture—made to walk, share, and photograph.
+          </p>
+        </div>
+      </section>
+
+      <!-- Monthly Show Stoppers -->
+      <section id="showstoppers" class="py-section-lg px-gutter-lg bg-dark-surface-container-low border-y border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">THIS MONTH&#39;S SHOW STOPPERS</span>
+              <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface mt-1">Signature Creations</h2>
+            </div>
+            <a href="../cocoa-noir-menu/CocoaNoirMenu.html" class="px-gutter-lg py-2.5 rounded-full border border-dark-primary text-dark-primary font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Full Menu</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="bg-dark-surface rounded-lg overflow-hidden border border-dark-outline-variant flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1wGRFKaZ5n_JhVp1HCwHbY1vvEO5jikvr4S_K2S_My4uKB0WAskD1CeoZbP_G1AQ6PqmelFs2lNlNqvwslFuUUknYdSiGBQ6GgAI5zuPcN14gBrKaRaaEbOI52ndgx-BNBoKdgSgzvfSpbB1evWE0oVkXXJ1cVepklhV2NLMl98hLmz3Th_qjqsDwDaHPeLY__IgB6cZV0Ae_73oUNOSxkYHR4vvAiSrKlc9cBV0dpu92iusSlxysElc" alt="THE OREO DRIP" class="w-full h-72 object-cover" data-stitch-original-src="4ffd87b701dadf1f===../../images/showstopper_oreo.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">Best Seller</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">THE OREO DRIP</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Milk chocolate + crushed Oreo + chocolate drizzle.</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" class="w-full inline-flex justify-center py-3 rounded-full bg-dark-primary text-dark-on-primary font-label"><span data-design-text-token="label-lg" class="text-label-lg">Order Now</span></a>
+              </div>
+            </article>
+
+            <article class="bg-dark-surface rounded-lg overflow-hidden border border-dark-outline-variant flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1Ob4tlo78hW_-QQMYdm2y23e5PTRSbQVr4c55-nQ6pXBnBCsGaYslZYxhj8bkF0XxlkHt-eEat1taKqPx7XgXqB7MZY5PO4__-M0lOCJNJwXk4aHg5x_UgMClVpJ9cY1ADXCYkCv7-wwwRo0KKI9Yn19MgnhAG8CzqZHpaw3ZIDpOIdKkEC3YPzNrEqRw7Y8c8WcyLQFB87psR_zdcor59LHKuDM4HSDvSkGv54xM1I31g71O4PVuF7PQ" alt="BUENO BLISS" class="w-full h-72 object-cover" data-stitch-original-src="87107b4c583432db===../../images/showstopper_bueno.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">Best Seller</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">BUENO BLISS</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Bueno sauce + chocolate chips + white chocolate.</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" class="w-full inline-flex justify-center py-3 rounded-full bg-dark-primary text-dark-on-primary font-label"><span data-design-text-token="label-lg" class="text-label-lg">Order Now</span></a>
+              </div>
+            </article>
+
+            <article class="bg-dark-surface rounded-lg overflow-hidden border border-dark-outline-variant flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgABcmRzm-PHeDe_pf-5IqcLkIusQAmc2PpIUpUmH-9mnnyPVQSIlo-CdfJACf8U9r6FkSoOUtyab0C2ubSho3yvGILGLAJgKPjHHiuNpWx9rSrU7kDT7ZXO_DgEaaOMIVh4r6_tNt00wKdC4bR4-0g2LteQtr7OUflHf7OTsinGF9r4LzTN9QX5cHKKOy7SOH4U0HJUJUtLTcOCxl2O9JsjTlE7Q3hFI2Zzgmk6_PYNYfgLq_CN9IKiZqDMI" alt="BISCOFF CRUSH" class="w-full h-72 object-cover" data-stitch-original-src="4f82b3d907f38b10===../../images/showstopper_biscoff.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">Best Seller</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">BISCOFF CRUSH</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">White chocolate + crushed Biscoff + caramel drizzle.</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" class="w-full inline-flex justify-center py-3 rounded-full bg-dark-primary text-dark-on-primary font-label"><span data-design-text-token="label-lg" class="text-label-lg">Order Now</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof: Seen. Shared. Dripped. -->
+      <section class="py-section-lg px-gutter-lg max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Community &amp; Creators</span>
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface">SEEN. SHARED. DRIPPED.</h2>
+          </div>
+          <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" class="px-gutter-lg py-3 rounded-full bg-dark-primary text-dark-on-primary font-label self-start">
+            <span data-design-text-token="label-lg" class="text-label-lg">FOLLOW THE DRIP</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <blockquote class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface">“The easiest dessert to spot at any event — and the first one to disappear.”</p>
+            <footer data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Ananya V. · Festival Organizer, Mumbai</footer>
+          </blockquote>
+          <blockquote class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface">“Rich Belgian chocolate, crisp cone, zero mess. Every shoot turns into a snack break.”</p>
+            <footer data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Devansh K. · Content Creator, Pune</footer>
+          </blockquote>
+          <blockquote class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface">“Our Koramangala flagship drew queues from night one and never slowed down.”</p>
+            <footer data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Rohan M. · Franchise Partner, Bengaluru</footer>
+          </blockquote>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Cocoa Noir Footer -->
+    <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant py-section-sm px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary tracking-widest uppercase">DRIPSTICK</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">stick, dip, love. · © DripStick. All Rights Reserved.</p>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-gutter-lg">
+          <a href="../cocoa-noir-home/CocoaNoirHome.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Home</a>
+          <a href="../cocoa-noir-menu/CocoaNoirMenu.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Menu</a>
+          <a href="../cocoa-noir-catering/CocoaNoirCatering.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Catering</a>
+          <a href="../cocoa-noir-opportunity/CocoaNoirOpportunity.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Opportunity</a>
+          <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Outlets</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

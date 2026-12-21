@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DripStick — Outlets &amp; Order (Cocoa Noir)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71a044ee9b2bf449===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#E5B47B',
+        'champagne-text': '#F6E7D7',
+        'light-primary': '#35160B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4E2A1E',
+        'light-on-primary-container': '#F2BAA8',
+        'light-secondary': '#7E5532',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC79B',
+        'light-on-secondary-container': '#492909',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#1F1B15',
+        'light-surface': '#FFF8F3',
+        'light-surface-container-low': '#FBF2E8',
+        'light-surface-container': '#F5ECE2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-on-surface': '#1F1B15',
+        'light-on-surface-variant': '#514440',
+        'light-outline': '#83746F',
+        'light-outline-variant': '#D5C2BD',
+        'dark-primary': '#E5B47B',
+        'dark-on-primary': '#1B110D',
+        'dark-primary-container': '#291A14',
+        'dark-on-primary-container': '#F6E7D7',
+        'dark-secondary': '#D4A178',
+        'dark-on-secondary': '#1B110D',
+        'dark-secondary-container': '#3D271E',
+        'dark-on-secondary-container': '#F6E7D7',
+        'dark-background': '#0F0907',
+        'dark-on-background': '#F6E7D7',
+        'dark-surface': '#0F0907',
+        'dark-surface-container-low': '#1B110D',
+        'dark-surface-container': '#291A14',
+        'dark-surface-container-high': '#342119',
+        'dark-surface-container-lowest': '#0A0605',
+        'dark-on-surface': '#F6E7D7',
+        'dark-on-surface-variant': '#C9B4A6',
+        'dark-outline': '#8A7164',
+        'dark-outline-variant': '#3D271E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['68px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drip-glide': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drip-glide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drip-glide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Cocoa Noir Header -->
+    <header class="sticky top-0 z-40 w-full bg-dark-surface border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../cocoa-noir-home/CocoaNoirHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">icecream</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-primary tracking-widest uppercase">DRIPSTICK</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../cocoa-noir-home/CocoaNoirHome.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary">Home</a>
+          <a href="../cocoa-noir-menu/CocoaNoirMenu.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary">Menu</a>
+          <a href="../cocoa-noir-catering/CocoaNoirCatering.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary">Catering</a>
+          <a href="../cocoa-noir-opportunity/CocoaNoirOpportunity.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant hover:text-dark-primary">Opportunity</a>
+          <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Outlets</a>
+        </nav>
+        <a href="#order-modes" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">Order Now</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-lg py-section-sm flex flex-col gap-section-sm">
+      <!-- Order Now Modes -->
+      <section id="order-modes" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span class="material-symbols-outlined text-headline-lg text-dark-primary mb-2" aria-hidden="true">storefront</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">ORDER FOR PICKUP</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Choose your nearest outlet below and skip the counter queue.</p>
+          </div>
+          <a href="#outlet-locator" class="inline-flex justify-center py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label"><span data-design-text-token="label-lg" class="text-label-lg">Select Outlet</span></a>
+        </div>
+        <div class="p-gutter-lg rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span class="material-symbols-outlined text-headline-lg text-dark-primary mb-2" aria-hidden="true">delivery_dining</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">ORDER FOR DELIVERY</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Warm waffles and sealed dip pots delivered straight to your door.</p>
+          </div>
+          <a href="../cocoa-noir-menu/CocoaNoirMenu.html" class="inline-flex justify-center py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label"><span data-design-text-token="label-lg" class="text-label-lg">Build &amp; Deliver</span></a>
+        </div>
+        <div class="p-gutter-lg rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span class="material-symbols-outlined text-headline-lg text-dark-primary mb-2" aria-hidden="true">celebration</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">ORDER FOR AN EVENT</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-1">Party boxes and live waffle bars for campus and corporate events.</p>
+          </div>
+          <a href="../cocoa-noir-catering/CocoaNoirCatering.html" class="inline-flex justify-center py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label"><span data-design-text-token="label-lg" class="text-label-lg">Book Catering</span></a>
+        </div>
+      </section>
+
+      <!-- Outlet Locator -->
+      <section id="outlet-locator" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Live Outlet Directory</span>
+            <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface">FIND YOUR DRIP.</h1>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-city="Mumbai" class="cn-city px-gutter-md py-2 rounded-full bg-dark-primary text-dark-on-primary font-label cursor-pointer"><span data-design-text-token="label-sm" class="text-label-sm">Mumbai — 12 Outlets</span></button>
+            <button type="button" data-city="Pune" class="cn-city px-gutter-md py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label cursor-pointer"><span data-design-text-token="label-sm" class="text-label-sm">Pune — 5 Outlets</span></button>
+            <button type="button" data-city="Bengaluru" class="cn-city px-gutter-md py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label cursor-pointer"><span data-design-text-token="label-sm" class="text-label-sm">Bengaluru — 7 Outlets</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm" id="cn-outlet-list">
+            <article class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Bandra West · Hill Road</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">11:00 AM – 1:00 AM · Open Now</p>
+              </div>
+              <a href="#order-modes" class="px-gutter-md py-2 rounded-full border border-dark-primary text-dark-primary font-label"><span data-design-text-token="label-sm" class="text-label-sm">Get Directions</span></a>
+            </article>
+            <article class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Lower Parel · Phoenix Palladium</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">11:00 AM – 11:30 PM · Open Now</p>
+              </div>
+              <a href="#order-modes" class="px-gutter-md py-2 rounded-full border border-dark-primary text-dark-primary font-label"><span data-design-text-token="label-sm" class="text-label-sm">Get Directions</span></a>
+            </article>
+            <article class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Juhu · Carter Promenade</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">12:00 PM – 1:30 AM · Open Now</p>
+              </div>
+              <a href="#order-modes" class="px-gutter-md py-2 rounded-full border border-dark-primary text-dark-primary font-label"><span data-design-text-token="label-sm" class="text-label-sm">Get Directions</span></a>
+            </article>
+          </div>
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm min-h-[280px]">
+            <span class="material-symbols-outlined text-display-md text-dark-primary" aria-hidden="true">location_on</span>
+            <h3 id="cn-map-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Mumbai Outlet Network (12)</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-sm">Connected to DripStick’s live outlet database. Tap any city filter to inspect nearby counters.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Cocoa Noir Footer -->
+    <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant py-section-sm px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary tracking-widest uppercase">DRIPSTICK</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">stick, dip, love. · © DripStick. All Rights Reserved.</p>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-gutter-lg">
+          <a href="../cocoa-noir-home/CocoaNoirHome.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Home</a>
+          <a href="../cocoa-noir-menu/CocoaNoirMenu.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Menu</a>
+          <a href="../cocoa-noir-catering/CocoaNoirCatering.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Catering</a>
+          <a href="../cocoa-noir-opportunity/CocoaNoirOpportunity.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Opportunity</a>
+          <a href="../cocoa-noir-outlets/CocoaNoirOutlets.html" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary">Outlets</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        Mumbai: { title: 'Mumbai Outlet Network (12)', list: [['Bandra West · Hill Road', '11:00 AM – 1:00 AM · Open Now'], ['Lower Parel · Phoenix Palladium', '11:00 AM – 11:30 PM · Open Now'], ['Juhu · Carter Promenade', '12:00 PM – 1:30 AM · Open Now']] },
+        Pune: { title: 'Pune Outlet Network (5)', list: [['Koregaon Park · Lane 7', '11:30 AM – 12:30 AM · Open Now'], ['FC Road · Fergusson College', '11:00 AM – 11:30 PM · Open Now'], ['Viman Nagar · Phoenix Marketcity', '11:00 AM – 11:00 PM · Open Now']] },
+        Bengaluru: { title: 'Bengaluru Outlet Network (7)', list: [['Indiranagar · 100 Feet Road', '11:00 AM – 1:00 AM · Open Now'], ['Koramangala · 4th Block', '11:30 AM – 1:00 AM · Open Now'], ['Church Street · Central', '11:00 AM – 11:30 PM · Open Now']] }
+      };
+      document.querySelectorAll('.cn-city').forEach(btn => btn.addEventListener('click', () => {
+        const c = btn.getAttribute('data-city');
+        if (!data[c]) return;
+        document.getElementById('cn-map-title').textContent = data[c].title;
+        document.getElementById('cn-outlet-list').innerHTML = data[c].list.map(s =>
+          '<article class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-md"><div><h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">' + s[0] + '</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">' + s[1] + '</p></div><a href="#order-modes" class="px-gutter-md py-2 rounded-full border border-dark-primary text-dark-primary font-label"><span data-design-text-token="label-sm" class="text-label-sm">Get Directions</span></a></article>'
+        ).join('');
+      }));
+    })();
+  </script>
+
+
+</body></html>
